@@ -1,0 +1,7 @@
+import { rm } from 'node:fs/promises';
+
+await Promise.all([
+  rm(new URL('../dist', import.meta.url), { recursive: true, force: true }),
+  rm(new URL('../.vite', import.meta.url), { recursive: true, force: true }),
+  rm(new URL('../tsconfig.tsbuildinfo', import.meta.url), { force: true }),
+]);

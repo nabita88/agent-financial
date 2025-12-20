@@ -1,0 +1,220 @@
+{
+  "benchmark": "Repository vs Text-to-SQL quantitative validation",
+  "evaluation_mode": "reference",
+  "reference_evaluation_mode": "source_workbook_replay",
+  "claim_scope": "Deterministic aggregation of 50 case-level verdicts transcribed from the supplied source workbook. The default runner does not call an external model or production database.",
+  "comparison_model": "GPT-5.2 Text-to-SQL",
+  "comparison_model_note": "The source workbook labels the comparator as LLM; the GPT-5.2 model name is stated in the accompanying portfolio validation report.",
+  "provenance": "Queries, expected answers, RP/LLM outputs, PASS/FAIL verdicts, and reasons were transcribed from the supplied workbook sheet 상세결과, range A1:J51. No case category or verdict was inferred.",
+  "source": {
+    "type": "xlsx",
+    "sha256": "d28bc2e4b190c44dfea053759a850412451a3f6a7500a4e6b1a7e6de96ed1003",
+    "sheet": "상세결과",
+    "range": "A1:J51",
+    "data_rows": 50,
+    "columns": [
+      "No",
+      "구분",
+      "쿼리",
+      "Answer",
+      "RP출력",
+      "LLM출력",
+      "RP",
+      "LLM",
+      "RP사유",
+      "LLM사유"
+    ],
+    "raw_workbook_in_public_repository": false,
+    "sanitized_transcription": "experiments/data/repository_vs_text2sql_source.csv",
+    "normalized_dataset": "experiments/data/repository_vs_text2sql_50.json",
+    "exclusion_reason": "The original workbook is not committed because Office metadata contains a local Windows path and a last-modified user string. The public repository contains a cell-value transcription and the source SHA-256 instead."
+  },
+  "source_dataset": "experiments/data/repository_vs_text2sql_50.json",
+  "source_csv": "experiments/data/repository_vs_text2sql_source.csv",
+  "verdict_file": null,
+  "source_transcription_match": true,
+  "total_queries": 50,
+  "categories": [
+    {
+      "key": "simple_lookup",
+      "label": "단순 조회",
+      "query_count": 24,
+      "repository_correct": 24,
+      "repository_accuracy": 100.0,
+      "text2sql_correct": 21,
+      "text2sql_accuracy": 87.5,
+      "delta_pp": 12.5
+    },
+    {
+      "key": "business_ambiguity",
+      "label": "비즈니스 모호성",
+      "query_count": 19,
+      "repository_correct": 19,
+      "repository_accuracy": 100.0,
+      "text2sql_correct": 12,
+      "text2sql_accuracy": 63.2,
+      "delta_pp": 36.8
+    },
+    {
+      "key": "repository_undefined",
+      "label": "Repository 미정의",
+      "query_count": 7,
+      "repository_correct": 1,
+      "repository_accuracy": 14.3,
+      "text2sql_correct": 4,
+      "text2sql_accuracy": 57.1,
+      "delta_pp": -42.8
+    }
+  ],
+  "overall": {
+    "key": "overall",
+    "label": "전체",
+    "query_count": 50,
+    "repository_correct": 44,
+    "repository_accuracy": 88.0,
+    "text2sql_correct": 37,
+    "text2sql_accuracy": 74.0,
+    "delta_pp": 14.0
+  },
+  "failure_count": {
+    "repository": 6,
+    "text2sql": 13
+  },
+  "failures": [
+    {
+      "case_id": 1,
+      "method": "Repository",
+      "category": "repository_undefined",
+      "query": "2025-12-01 거래량 상위 10개 종목",
+      "reason": "repository파일 미정의"
+    },
+    {
+      "case_id": 2,
+      "method": "Repository",
+      "category": "repository_undefined",
+      "query": "2025-12-02 코스피 종가 상위 5개 종목",
+      "reason": "repository파일 미정의"
+    },
+    {
+      "case_id": 4,
+      "method": "Repository",
+      "category": "repository_undefined",
+      "query": "2025-12-04 코스닥 종목 수",
+      "reason": "repository파일 미정의"
+    },
+    {
+      "case_id": 4,
+      "method": "Text-to-SQL",
+      "category": "repository_undefined",
+      "query": "2025-12-04 코스닥 종목 수",
+      "reason": "날짜를 가격으로 잘못 파싱"
+    },
+    {
+      "case_id": 5,
+      "method": "Repository",
+      "category": "repository_undefined",
+      "query": "2025-12-11 종목명에 삼성 포함된 종목",
+      "reason": "repository파일 미정의"
+    },
+    {
+      "case_id": 6,
+      "method": "Repository",
+      "category": "repository_undefined",
+      "query": "2025-12-17 당일 고가와 종가가 같은 종목",
+      "reason": "repository파일 미정의"
+    },
+    {
+      "case_id": 6,
+      "method": "Text-to-SQL",
+      "category": "repository_undefined",
+      "query": "2025-12-17 당일 고가와 종가가 같은 종목",
+      "reason": "날짜를 가격으로 잘못 파싱"
+    },
+    {
+      "case_id": 7,
+      "method": "Repository",
+      "category": "repository_undefined",
+      "query": "2025-12-18 당일 저가와 종가가 같은 종목",
+      "reason": "repository파일 미정의"
+    },
+    {
+      "case_id": 7,
+      "method": "Text-to-SQL",
+      "category": "repository_undefined",
+      "query": "2025-12-18 당일 저가와 종가가 같은 종목",
+      "reason": " rp_params 미 캡처"
+    },
+    {
+      "case_id": 14,
+      "method": "Text-to-SQL",
+      "category": "simple_lookup",
+      "query": "네이버 vs 기아 시총 누가 더 커? 12/10 기준",
+      "reason": "프롬프트 작동 오류"
+    },
+    {
+      "case_id": 18,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "시총등급이 대형주인 코스닥 종목 상위 5개",
+      "reason": "[바인드 파라미터]LLM이 :trade_date 사용 → 값 미치환으로 실행 실패 | [ORDER BY 차이]의도: market_cap desc, stock_code asc → LLM: v.market_cap desc, v.stock_code asc"
+    },
+    {
+      "case_id": 19,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "시총등급이 중형주인 코스피 종목 상위 5개",
+      "reason": "[바인드 파라미터]LLM이 :trade_date 사용 → 값 미치환으로 실행 실패 | [ORDER BY 차이]의도: market_cap desc, stock_code asc → LLM: v.market_cap desc, v.stock_code asc"
+    },
+    {
+      "case_id": 20,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "시총등급이 소형주인 코스닥 종목 상위 5개",
+      "reason": "[바인드 파라미터]LLM이 :trade_date 사용 → 값 미치환으로 실행 실패 | [ORDER BY 차이]의도: market_cap desc, stock_code asc → LLM: v.market_cap desc, v.stock_code asc"
+    },
+    {
+      "case_id": 21,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "25.12.19에 골든크로스 발생한 종목",
+      "reason": "[ORDER BY 차이]의도: ORDER BY t1.volume DESC → LLM: ORDER BY v.stock_code ASC"
+    },
+    {
+      "case_id": 22,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "25.12.23 기준 골든크로스 신호 발생 종목",
+      "reason": "[ORDER BY 차이]의도: ORDER BY t1.volume DESC → LLM: ORDER BY v.stock_code ASC"
+    },
+    {
+      "case_id": 23,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "25.12.19에 데드크로스 발생한 종목",
+      "reason": "[ORDER BY 차이]의도: ORDER BY t1.volume DESC → LLM: ORDER BY v.stock_code  ASC"
+    },
+    {
+      "case_id": 24,
+      "method": "Text-to-SQL",
+      "category": "business_ambiguity",
+      "query": "25.12.23 기준 데드크로스 신호 발생 종목",
+      "reason": "[ORDER BY 차이]의도: ORDER BY t1.volume DESC → LLM: ORDER BY v.stock_code  ASC"
+    },
+    {
+      "case_id": 40,
+      "method": "Text-to-SQL",
+      "category": "simple_lookup",
+      "query": "25.12.22 기준 삼성전자 vs SK하이닉스 종가 비교",
+      "reason": "프롬프트 작동 오류"
+    },
+    {
+      "case_id": 43,
+      "method": "Text-to-SQL",
+      "category": "simple_lookup",
+      "query": "25.12.24 코스닥에서 종가 500원 이하 종목",
+      "reason": "[ORDER BY 차이]의도: ORDER BY close_price DESC ->LLM: ORDER BY close_price ASC"
+    }
+  ],
+  "published_target_match": true,
+  "hybrid_rationale": "Repository-first for predefined business rules; Text-to-SQL fallback for Repository-undefined queries."
+}

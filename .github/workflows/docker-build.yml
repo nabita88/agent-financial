@@ -1,0 +1,56 @@
+name: Docker build
+
+on:
+  push:
+    paths:
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - '.dockerignore'
+      - 'requirements*.txt'
+      - 'api/**'
+      - 'database/**'
+      - 'graph/**'
+      - 'models/**'
+      - 'services/**'
+      - 'lastsa/**'
+      - 'frontend/Dockerfile'
+      - 'frontend/nginx.conf'
+      - 'frontend/package*.json'
+      - 'frontend/src/**'
+      - '.github/workflows/docker-build.yml'
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - '.dockerignore'
+      - 'requirements*.txt'
+      - 'api/**'
+      - 'database/**'
+      - 'graph/**'
+      - 'models/**'
+      - 'services/**'
+      - 'lastsa/**'
+      - 'frontend/Dockerfile'
+      - 'frontend/nginx.conf'
+      - 'frontend/package*.json'
+      - 'frontend/src/**'
+      - '.github/workflows/docker-build.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Validate Compose model
+        run: docker compose config --quiet
+      - name: Build images
+        run: docker compose build

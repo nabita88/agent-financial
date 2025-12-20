@@ -1,0 +1,12 @@
+.git
+.github/
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+README.md

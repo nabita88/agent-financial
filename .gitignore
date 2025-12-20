@@ -1,0 +1,63 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+frontend/.vite/
+*.tsbuildinfo
+
+# Runtime and data artifacts
+*.log
+*.db
+*.sqlite
+*.sqlite3
+artifacts/trace/
+tmp/
+temp/
+eval_result*.jsonl
+fail_analysis*.jsonl
+lastsa/company_extractor/logs/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and keys
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Raw experiment workbooks (publish sanitized CSV/JSON instead)
+experiments/data/*.xlsx
+experiments/data/*.xls
+
+# Generated analysis output
+/artifacts/
+experiments/artifacts/live/

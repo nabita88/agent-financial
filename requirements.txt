@@ -1,0 +1,13 @@
+# Runtime dependencies
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.7,<3
+sqlalchemy>=2,<3
+pymysql>=1.1,<2
+python-dotenv>=1,<2
+
+# Optional agent backends are installed in the standard runtime so hybrid mode
+# can be enabled without rebuilding the environment. Rule-only mode does not
+# require an API key and also has an internal graph fallback.
+langgraph>=0.2,<1
+openai>=1.30,<3

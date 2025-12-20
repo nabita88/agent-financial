@@ -1,0 +1,42 @@
+name: Repository guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Scan for secrets and personal identifiers
+        run: python scripts/scan_sensitive_data.py
+      - name: Reject generated or local-only files
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden=$(find . -type f \
+            \( -name '.env' -o -name '*.pyc' -o -name '*.pyo' -o -name '*.log' \
+               -o -name '*.sqlite' -o -name '*.sqlite3' -o -name '*.db' -o -name '*.pem' -o -name '*.key' \
+               -o -path './experiments/data/*.xlsx' -o -path './experiments/data/*.xls' \) \
+            -not -path './.git/*' -print)
+          forbidden_dirs=$(find . -type d \
+            \( -name '__pycache__' -o -name '.pytest_cache' -o -name 'node_modules' -o -name 'dist' \) \
+            -not -path './.git/*' -print)
+          if [[ -n "$forbidden$forbidden_dirs" ]]; then
+            printf 'Forbidden repository artifacts:\n%s\n%s\n' "$forbidden" "$forbidden_dirs"
+            exit 1
+          fi
