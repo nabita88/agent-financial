@@ -6,7 +6,7 @@
 
 ## 데모 영상
 
-[![Korean Stock Query Agent 데모 영상](docs/images/demo_thumbnail.png)](https://www.youtube.com/watch?v=3lw7fPJa8sA)
+[![Korean Stock Query Agent 데모 영상](./demo_thumbnail.png)](https://www.youtube.com/watch?v=3lw7fPJa8sA)
 
 ▶️ [YouTube에서 데모 보기](https://www.youtube.com/watch?v=3lw7fPJa8sA)
 
@@ -15,19 +15,6 @@
 ## 해결하려는 문제
 
 자유 형식 Text-to-SQL은 SQL 문법이 맞더라도 날짜, 종목 별칭, 금융 용어, 비교 기준을 잘못 해석할 수 있습니다. 이 프로젝트는 LLM의 역할을 질의 정규화와 보조 조건 추출로 제한하고, 실제 조회는 업무 규칙이 반영된 Repository에서 수행합니다.
-
-```mermaid
-flowchart LR
-    U[사용자 질문] --> W[Writer / 정규화]
-    W --> C[Checker / 조건 보존 검사]
-    C --> R[Intent Router]
-    R --> P[Query Parser]
-    P --> E[전용 Task 실행기]
-    E --> G[SQL Guard / 결과 검증]
-    G --> D[(SQLite 또는 MariaDB)]
-    D --> A[사용자 응답]
-    A --> F[FastAPI / React UI]
-```
 
 핵심 원칙은 다음과 같습니다.
 
