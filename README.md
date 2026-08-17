@@ -134,7 +134,6 @@ pytest -q --run-integration
 python scripts/smoke_test.py
 python scripts/scan_sensitive_data.py
 python -m experiments.repository_vs_text2sql_benchmark --verify-only
-python -m experiments.current_code_compatibility --verify-only
 ```
 
 프론트엔드:
@@ -168,10 +167,8 @@ database/       Repository, DB 연결, SQLite 합성 데이터
 services/       SQL 검증, 종목 필터, 시장 비교, 데이터 가용성
 lastsa/         기업명 추출과 종목 별칭 정규화
 frontend/       React + TypeScript + Vite 채팅 UI
-tests/          단위·회귀·90개 프롬프트·SQLite 통합 테스트
 experiments/    50개 Repository vs Text-to-SQL 실험 자료
 scripts/        로컬 실행, API 스모크, 민감정보 검사
-docs/           아키텍처·지원 범위·검증 문서
 ```
 
 ## 설계상 선택
