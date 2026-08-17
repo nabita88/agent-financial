@@ -9,5 +9,5 @@ python-dotenv>=1,<2
 # Optional agent backends are installed in the standard runtime so hybrid mode
 # can be enabled without rebuilding the environment. Rule-only mode does not
 # require an API key and also has an internal graph fallback.
-langgraph>=0.2,<1
+langgraph>=1.2.11,<2
 openai>=1.30,<3
