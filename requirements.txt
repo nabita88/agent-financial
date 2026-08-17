@@ -1,5 +1,5 @@
 # Runtime dependencies
-fastapi>=0.115,<1
+fastapi>=0.141.1,<1
 uvicorn[standard]>=0.30,<1
 pydantic>=2.7,<3
 sqlalchemy>=2,<3
