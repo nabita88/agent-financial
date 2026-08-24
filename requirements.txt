@@ -3,7 +3,7 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 pydantic>=2.7,<3
 sqlalchemy>=2,<3
-pymysql>=1.1,<2
+pymysql>=1.2.0,<2
 python-dotenv>=1,<2
 
 # Optional agent backends are installed in the standard runtime so hybrid mode
