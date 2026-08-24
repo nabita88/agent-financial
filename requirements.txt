@@ -10,4 +10,4 @@ python-dotenv>=1,<2
 # can be enabled without rebuilding the environment. Rule-only mode does not
 # require an API key and also has an internal graph fallback.
 langgraph>=0.2,<1
-openai>=1.30,<3
+openai>=3.3.1,<4
